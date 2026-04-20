@@ -1,0 +1,444 @@
+/* ===========================
+   Wordly Dictionary – style.css
+   =========================== */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  background-color: #f5f4fb;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* Accessibility: screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Header / Brand --- */
+header {
+  background-color: #534AB7;
+  color: #fff;
+  padding: 1.25rem 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  background-color: #fff;
+  color: #534AB7;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand-tag {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* --- Main Layout --- */
+main {
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+/* --- Search Form --- */
+.search-section {
+  margin-bottom: 1.5rem;
+}
+
+#search-form {
+  display: flex;
+  gap: 10px;
+}
+
+#search-input {
+  flex: 1;
+  padding: 11px 16px;
+  font-size: 15px;
+  border: 1.5px solid #c8c4f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a2e;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#search-input:focus {
+  border-color: #534AB7;
+  box-shadow: 0 0 0 3px rgba(83, 74, 183, 0.15);
+}
+
+#search-form button[type="submit"] {
+  padding: 11px 24px;
+  background-color: #534AB7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#search-form button[type="submit"]:hover {
+  background-color: #3C3489;
+}
+
+#search-form button[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+/* --- Error Message --- */
+.error-msg {
+  background-color: #fff0f0;
+  border: 1.5px solid #f09595;
+  color: #791F1F;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 1.25rem;
+}
+
+/* --- Loading Skeleton --- */
+.skeleton {
+  margin-bottom: 1.5rem;
+}
+
+.skel-line {
+  height: 14px;
+  background: linear-gradient(90deg, #e0ddf7 25%, #f0eeff 50%, #e0ddf7 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* --- Results Section --- */
+.results-section {
+  background: #fff;
+  border: 1.5px solid #e0ddf7;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Word Header */
+.word-header {
+  margin-bottom: 1.25rem;
+}
+
+.word-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.result-word {
+  font-size: 34px;
+  font-weight: 700;
+  color: #1a1a2e;
+  line-height: 1.2;
+}
+
+.phonetic-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.phonetic-text {
+  font-size: 15px;
+  color: #534AB7;
+  font-style: italic;
+}
+
+/* Audio Button */
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border: 1.5px solid #c8c4f0;
+  border-radius: 20px;
+  background: transparent;
+  color: #534AB7;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s;
+}
+
+.audio-btn:hover {
+  background-color: #EEEDFE;
+}
+
+/* Favourite Button */
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1.5px solid #c8c4f0;
+  border-radius: 20px;
+  background: transparent;
+  color: #534AB7;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.fav-btn:hover {
+  background-color: #EEEDFE;
+}
+
+.fav-btn.saved {
+  background-color: #FBEAF0;
+  border-color: #ED93B1;
+  color: #993556;
+}
+
+/* --- Meanings --- */
+.meanings-container {
+  margin-bottom: 1.25rem;
+}
+
+.pos-block {
+  margin-bottom: 1.5rem;
+}
+
+.pos-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #534AB7;
+  background-color: #EEEDFE;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+}
+
+.def-list {
+  list-style: none;
+}
+
+.def-item {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0eeff;
+  font-size: 14.5px;
+  color: #1a1a2e;
+  line-height: 1.6;
+}
+
+.def-item:last-child {
+  border-bottom: none;
+}
+
+.def-num {
+  min-width: 20px;
+  color: #9590c8;
+  font-size: 13px;
+  padding-top: 2px;
+}
+
+.def-body {
+  flex: 1;
+}
+
+.def-example {
+  margin-top: 4px;
+  font-style: italic;
+  color: #6b6b8a;
+  font-size: 13px;
+}
+
+/* --- Synonyms --- */
+.synonyms-section {
+  margin-bottom: 1.25rem;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b6b8a;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+
+.syn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.syn-tag {
+  padding: 4px 12px;
+  border: 1.5px solid #c8c4f0;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #534AB7;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.syn-tag:hover {
+  background-color: #EEEDFE;
+  border-color: #534AB7;
+}
+
+/* --- Source --- */
+.source-section {
+  padding-top: 10px;
+  border-top: 1px solid #f0eeff;
+}
+
+.source-text {
+  font-size: 12px;
+  color: #9590c8;
+}
+
+.source-text a {
+  color: #534AB7;
+  text-decoration: none;
+}
+
+.source-text a:hover {
+  text-decoration: underline;
+}
+
+/* --- Saved Words Panel --- */
+.saved-section {
+  background: #fff;
+  border: 1.5px solid #e0ddf7;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.saved-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.no-saved {
+  font-size: 13px;
+  color: #9590c8;
+}
+
+.saved-word-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1.5px solid #c8c4f0;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #534AB7;
+  background: #EEEDFE;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s;
+}
+
+.saved-word-tag:hover {
+  background-color: #dddaff;
+}
+
+.saved-word-tag .remove-btn {
+  font-size: 14px;
+  color: #9590c8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  font-family: inherit;
+}
+
+.saved-word-tag .remove-btn:hover {
+  color: #993556;
+}
+
+.clear-btn {
+  font-size: 12px;
+  color: #9590c8;
+  background: none;
+  border: 1px solid #c8c4f0;
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.clear-btn:hover {
+  color: #791F1F;
+  border-color: #f09595;
+}
+
+/* --- Responsive --- */
+@media (max-width: 520px) {
+  header { padding: 1rem; }
+  main { margin: 1rem auto; }
+  #search-form { flex-direction: column; }
+  .result-word { font-size: 26px; }
+  .word-title-row { flex-direction: column; align-items: flex-start; }
+}
